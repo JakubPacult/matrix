@@ -1,0 +1,130 @@
+\newpage
+\section{Projektowanie}		%3
+%Napisać z jakich narzędzi będziemy korzystać (kompilator, język programowania), git, biblioteki dodatkowe, itp.
+%Opisać szczegółowe ustawienia kompilatora (jeśli są), powiązania z bibliotekami, itp.
+%Narysować graf, UML, diagram klas, schemat działania algorytmu
+%Jeśli zadanie zakłada przedstawienie jakiegoś narzędzia (np. git, AI) należy opisać sposób jego używania
+
+\subsection{Dobór języka programowania, środowiska oraz bibliotek} %3.1
+
+\hspace{0.60cm}Do realizacji projektu wybrano język \textbf{C++ w~standardzie C++20} (\texttt{stdcpp20}), który zapewnia pełne wsparcie dla programowania obiektowego, inteligentnych wskaźników, nowoczesnych generatorów liczb pseudolosowych oraz symetrycznych operatorów porównania. Jako główne środowisko programistyczne zastosowano \textbf{Microsoft Visual Studio} wraz z~kompilatorem MSVC (zestaw narzędzi platformy \texttt{v145}) oraz zestawem \textbf{Windows SDK w~wersji 10.0}.
+
+\hspace{0.60cm}Projekt nie wymaga instalacji zewnętrznych bibliotek firm trzecich — całość funkcjonalności oparto wyłącznie na standardowej bibliotece języka C++ (STL), co gwarantuje pełną przenośność kodu źródłowego oraz brak zewnętrznych zależności podczas linkowania:
+\begin{itemize}
+	\item \texttt{<memory>} — dostarcza inteligentny wskaźnik \texttt{std::unique\_ptr<int[]>} oraz funkcję pomocniczą \texttt{std::make\_unique}, odpowiedzialne za automatyczne zarządzanie dynamicznie alokowaną tablicą elementów macierzy.
+	\item \texttt{<iostream>} — wykorzystywany do przeciążenia strumieniowego operatora wyjścia \texttt{operator<<} oraz prezentacji wyników działania programu testowego na standardowym wyjściu.
+	\item \texttt{<algorithm>} — dostarcza funkcje \texttt{std::fill} (szybkie zerowanie zaalokowanej pamięci) oraz \texttt{std::swap} (zamiana elementów podczas transpozycji w~miejscu w~metodzie \texttt{dowroc}).
+	\item \texttt{<random>} — zapewnia silnik generatora liczb pseudolosowych Mersenne Twister (\texttt{std::mt19937}), źródło entropii \texttt{std::random\_device} oraz rozkład jednostajny \texttt{std::uniform\_int\_distribution<int>}.
+	\item \texttt{<vector>} — wykorzystywany jako tymczasowy bufor obliczeniowy \texttt{std::vector<int>} podczas wykonywania algorytmu mnożenia dwóch macierzy kwadratowych.
+	\item \texttt{<stdexcept>} — dołączony w~warstwie implementacyjnej pod kątem obsługi sytuacji wyjątkowych.
+\end{itemize}
+
+\subsection{Szczegółowe ustawienia kompilatora i~konfiguracji projektu} %3.2
+
+\hspace{0.60cm}Konfiguracja budowania została zdefiniowana w~pliku projektu MSBuild (\texttt{Matrix.vcxproj}) podpiętym do rozwiązania \texttt{Matrix.slnx}. Projekt skonfigurowano dla czterech wariantów budowania: \texttt{Debug|Win32}, \texttt{Release|Win32}, \texttt{Debug|x64} oraz \texttt{Release|x64}. Najważniejsze parametry kompilacji i~konsolidacji zestawiono w~tabeli \ref{tab:ustawienia_kompilatora} (s. \pageref{tab:ustawienia_kompilatora}).
+
+\begin{tabela}
+	{Szczegółowe ustawienia kompilatora i~linkera w~pliku \texttt{Matrix.vcxproj}}
+	{Szczegółowe ustawienia kompilatora i~linkera w~pliku \texttt{Matrix.vcxproj}}
+	{
+		\begin{tabular}{|l|l|p{6.2cm}|} \hline
+			\textbf{Parametr MSBuild} & \textbf{Wartość} & \textbf{Znaczenie dla budowania projektu} \\ \hline
+			\texttt{ConfigurationType} & \texttt{Application} & Kompilacja projektu do postaci wykonywalnego pliku \texttt{.exe}. \\ \hline
+			\texttt{PlatformToolset} & \texttt{v145} & Zestaw narzędzi kompilatora Microsoft Visual C++. \\ \hline
+			\texttt{LanguageStandard} & \texttt{stdcpp20} & Wymuszenie zgodności ze standardem ISO C++20. \\ \hline
+			\texttt{ConformanceMode} & \texttt{true} & Ścisła zgodność ze standardem języka C++ (wyłączenie niestandardowych rozszerzeń). \\ \hline
+			\texttt{WarningLevel} & \texttt{Level3} & Poziom ostrzeżeń kompilatora wykrywający potencjalne błędy typów i~konwersji. \\ \hline
+			\texttt{SDLCheck} & \texttt{true} & Włączenie dodatkowych kontroli bezpieczeństwa podczas kompilacji i~wykonania. \\ \hline
+			\texttt{CharacterSet} & \texttt{Unicode} & Domyślne kodowanie znaków Unicode w~środowisku Windows. \\ \hline
+			\texttt{SubSystem} & \texttt{Console} & Uruchamianie aplikacji w~trybie konsolowym. \\ \hline
+			\texttt{WholeProgramOptimization} & \texttt{true} (\texttt{Release}) & Optymalizacja całego programu i~łączenie na poziomie kodu wynikowego w~wersji wydaniowej. \\ \hline
+			\texttt{EnableSegmentHeap} & \texttt{true} & Aktywacja nowoczesnego stertowego menedżera pamięci systemu Windows (Segment Heap) w~manifeście aplikacji. \\ \hline
+		\end{tabular}
+	}
+	\label{tab:ustawienia_kompilatora}
+\end{tabela}
+
+\subsection{Diagram klasy \texttt{matrix} oraz schemat działania algorytmu} %3.3
+
+\hspace{0.60cm}Strukturę statyczną modułu reprezentuje pojedyncza klasa \texttt{matrix} zadeklarowana w~pliku \texttt{matrix.h}. Poniższy schemat UML (w~postaci tekstowej specyfikacji klasowej) przedstawia hermetyzację pól prywatnych oraz podział interfejsu publicznego na grupy funkcjonalne:
+
+\begin{center}
+\begin{tabular}{|p{13.5cm}|}
+\hline
+\multicolumn{1}{|c|}{\textbf{\texttt{matrix}}} \\ \hline
+\texttt{- n : int} \\
+\texttt{- zaalokowany\_rozmiar : int} \\
+\texttt{- dane : std::unique\_ptr<int[]>} \\ \hline
+\texttt{+ matrix()} \\
+\texttt{+ matrix(n : int)} \\
+\texttt{+ matrix(n : int, t : int*)} \\
+\texttt{+ matrix(m : matrix\&)} \\
+\texttt{+ \textasciitilde matrix()} \\
+\texttt{+ alokuj(n : int) : matrix\&} \\
+\texttt{+ wstaw(x : int, y : int, wartosc : int) : matrix\&} \\
+\texttt{+ pokaz(x : int, y : int) : int} \\
+\texttt{+ dowroc() : matrix\&} \\
+\texttt{+ losuj() : matrix\&} \\
+\texttt{+ losuj(x : int) : matrix\&} \\
+\texttt{+ diagonalna(t : int*) : matrix\&} \\
+\texttt{+ diagonalna\_k(k : int, t : int*) : matrix\&} \\
+\texttt{+ kolumna(x : int, t : int*) : matrix\&} \\
+\texttt{+ wiersz(y : int, t : int*) : matrix\&} \\
+\texttt{+ przekatna() : matrix\&} \\
+\texttt{+ pod\_przekatna() : matrix\&} \\
+\texttt{+ nad\_przekatna() : matrix\&} \\
+\texttt{+ szachownica() : matrix\&} \\
+\texttt{+ operator+(m : matrix\&) : matrix\&} \\
+\texttt{+ operator*(m : matrix\&) : matrix\&} \\
+\texttt{+ operator+(a : int) : matrix\&} \\
+\texttt{+ operator*(a : int) : matrix\&} \\
+\texttt{+ operator-(a : int) : matrix\&} \\
+\texttt{+ operator++(int) : matrix\&} \\
+\texttt{+ operator--(int) : matrix\&} \\
+\texttt{+ operator+=(a : int) : matrix\&} \\
+\texttt{+ operator-=(a : int) : matrix\&} \\
+\texttt{+ operator*=(a : int) : matrix\&} \\
+\texttt{+ operator()(x : double) : matrix\&} \\
+\texttt{+ operator>(m : const matrix\&) : bool} \\
+\texttt{+ operator<(m : const matrix\&) : bool} \\ \hline
+\textit{Funkcje zaprzyjaźnione (\texttt{friend}):} \\
+\texttt{+ operator+(a : int, m : matrix\&) : matrix} \\
+\texttt{+ operator*(a : int, m : matrix\&) : matrix} \\
+\texttt{+ operator-(a : int, m : matrix\&) : matrix} \\
+\texttt{+ operator<<(o : std::ostream\&, m : matrix\&) : std::ostream\&} \\
+\texttt{+ operator==(lewa : const matrix\&, prawa : const matrix\&) : bool} \\ \hline
+\end{tabular}
+\end{center}
+
+\hspace{0.60cm}Przepływ sterowania podczas wykonywania operacji alokacji oraz kluczowego algorytmu mnożenia macierzy (\texttt{operator*(matrix\& m)}) przebiega według następującego schematu blokowego:
+
+\begin{center}
+\begin{tabular}{|p{12.5cm}|}
+\hline
+\textbf{START:} Wywołanie \texttt{A * B} (\texttt{this->operator*(m)}) \\ \hline
+$\downarrow$ \\ \hline
+\textbf{Warunek wymiarów:} Czy \texttt{this->n == m.n}? \\
+$\bullet$ \textit{NIE:} Zwróć \texttt{*this} bez modyfikacji danych (\textbf{STOP}). \\
+$\bullet$ \textit{TAK:} Przejdź do kroku alokacji bufora pomocniczego. \\ \hline
+$\downarrow$ \\ \hline
+\textbf{Inicjalizacja bufora:} Utwórz wektor \texttt{std::vector<int> wynik(n * n, 0)}. \\ \hline
+$\downarrow$ \\ \hline
+\textbf{Pętla zewnętrzna po wierszach:} dla $y = 0 \dots n-1$ \\
+\hspace{0.4cm} \textbf{Pętla środkowa po kolumnach:} dla $x = 0 \dots n-1$ \\
+\hspace{0.8cm} \textbf{Pętla wewnętrzna sumująca:} dla $k = 0 \dots n-1$ \\
+\hspace{1.2cm} \texttt{wynik[y * n + x] += dane[y * zaalokowany\_rozmiar + k] * m.dane[k * m.zaalokowany\_rozmiar + x]} \\ \hline
+$\downarrow$ \\ \hline
+\textbf{Zapis wyniku:} Skopiuj wszystkie elementy z~\texttt{wynik} do \texttt{this->dane}. \\ \hline
+$\downarrow$ \\ \hline
+\textbf{STOP:} Zwróć referencję \texttt{*this}. \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{Sposób wykorzystania narzędzia AI w~procesie projektowania} %3.4
+
+\hspace{0.60cm}W~trakcie projektowania i~implementacji klasy \texttt{matrix} wykorzystano asystenta programistycznego \textbf{GitHub Copilot}, którego zachowanie zostało ukierunkowane poprzez plik reguł projektowych \texttt{copilot-instructions.md}. Sposób pracy z~narzędziem AI opierał się na trzech etapach:
+\begin{enumerate}
+	\item \textbf{Definicja kontekstu i~ograniczeń projektowych:} w~pliku \texttt{copilot-instructions.md} zapisano stałe wytyczne dotyczące konwencji nazewnictwa, struktury kodu oraz konkretnych wymagań kompilatora MSVC w~standardzie C++20. Dzięki temu asystent AI przy każdej generowanej podpowiedzi uwzględniał specyfikę projektu bez konieczności powtarzania tych samych założeń w~kolejnych zapytaniach.
+	\item \textbf{Diagnostyka i~eliminacja błędu kompilacji \texttt{C2666}:} podczas implementacji operatora równości \texttt{==} w~standardzie C++20 pojawiła się niejednoznaczność przeciążeń zgłaszana przez kompilator jako błąd \texttt{C2666} (\textit{przeciążone funkcje mają podobne konwersje}). Narzędzie AI zostało wykorzystane do przeanalizowania reguł syntezy operatorów porównania w~C++20 oraz wygenerowania poprawnej definicji funkcji zaprzyjaźnionej \texttt{bool operator==(const matrix\& lewa, const matrix\& prawa)}, a~następnie utrwalenia tego wzorca w~pliku instrukcji.
+	\item \textbf{Weryfikacja i~generowanie przypadków testowych:} asystent wspomagał przygotowanie kompletnego scenariusza testowego w~pliku \texttt{main.cpp}, weryfikującego brzegowe i~typowe przypadki użycia metod wypełniających, operatorów arytmetycznych (zarówno składowych, jak i~zaprzyjaźnionych) oraz relacji porządku.
+\end{enumerate}

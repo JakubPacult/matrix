@@ -1,0 +1,78 @@
+\newpage
+\section{Analiza problemu}		%2
+%Napisać gdzie używa się tego algorytmu
+%Opisać sposób działania programu/algorytmu
+%Napisać spsoób wykorzystania algorytmu po przez wykonanie przykładu (np. mnożenie macierzy - wykonać ręcznie przykład z mnożeniem macierzy pokazujący jak mnoży się macierz ręcznie)
+%Jeśli zadanie zakłada przedstawienie jakiegoś narzędzia (np. git, AI) należy opisać narzędzie
+
+\subsection{Zastosowania macierzy i~algorytmów macierzowych} %2.1
+
+\hspace{0.60cm}Macierze kwadratowe oraz operacje algebraiczne na nich wykonywane stanowią fundamentalne narzędzie matematyczne i~informatyczne wykorzystywane w~wielu dziedzinach współczesnej inżynierii oraz nauk ścisłych. Do najważniejszych obszarów zastosowań analizowanych algorytmów należą:
+\begin{itemize}
+	\item \textbf{Grafika komputerowa i~przetwarzanie obrazów:} macierze przekształceń afinicznych służą do realizacji obrotów, skalowania, przesunięć oraz rzutowania obiektów w~przestrzeni dwu- i~trójwymiarowej. Cyfrowe obrazy rastrowe są bezpośrednio reprezentowane w~pamięci jako dwuwymiarowe macierze wartości pikseli, na których wykonuje się operacje splotu (filtracji) oraz transpozycji.
+	\item \textbf{Rozwiązywanie układów równań liniowych i~symulacje fizyczne:} metody numeryczne (takie jak eliminacja Gaussa czy rozkład LU) opierają się na operacjach wierszowych, przekątnych oraz mnożeniu macierzy w~celu wyznaczania stanów układów mechanicznych, elektrycznych i~termodynamicznych.
+	\item \textbf{Sztuczna inteligencja i~uczenie maszynowe:} warstwy gęste głębokich sieci neuronowych wykonują masywne operacje mnożenia macierzy wag przez wektory wejściowe oraz dodawania wyrazów wolnych (skalarów i~macierzy przesunięć).
+	\item \textbf{Teoria grafów i~analiza sieci:} macierz sąsiedztwa grafu o~$n$ wierzchołkach jest macierzą kwadratową wymiaru $n \times n$, a~podnoszenie jej do $k$-tej potęgi (poprzez wielokrotne mnożenie macierzy przez siebie) pozwala wyznaczyć liczbę ścieżek o~długości $k$ pomiędzy dowolną parą wierzchołków.
+	\item \textbf{Kryptografia i~kodowanie informacji:} szyfry blokowe (np. szyfr Hilla) wykorzystują mnożenie macierzy modulo w~celu przekształcania bloków tekstu jawnego w~szyfrogram.
+\end{itemize}
+
+\subsection{Sposób działania programu i~kluczowych algorytmów} %2.2
+
+\hspace{0.60cm}Program zrealizowano w~paradygmacie programowania obiektowego, hermetyzując stan macierzy kwadratowej w~klasie \texttt{matrix}. Zamiast klasycznej, dwuwymiarowej tablicy wskaźników (\texttt{int**}), zastosowano ciągłą jednowymiarową tablicę dynamiczną o~rozmiarze $n^2$, zarządzaną przez inteligentny wskaźnik \texttt{std::unique\_ptr<int[]>}. Dostęp do elementu leżącego w~kolumnie $x$ oraz wierszu $y$ odbywa się poprzez liniowe mapowanie współrzędnych:
+\begin{equation}
+\text{indeks}(x, y) = y \cdot \text{zaalokowany\_rozmiar} + x
+\end{equation}
+
+\hspace{0.60cm}Działanie głównych algorytmów zaimplementowanych w~pliku \texttt{matrix.cpp} przebiega następująco:
+\begin{enumerate}
+	\item \textbf{Transpozycja macierzy (\texttt{dowroc}):} algorytm zamienia miejscami elementy symetryczne względem głównej przekątnej ($A_{y,x} \leftrightarrow A_{x,y}$). Pętla zewnętrzna iteruje po wierszach $y \in [0, n-1]$, natomiast pętla wewnętrzna przebiega wyłącznie po elementach leżących nad główną przekątną ($x \in [y+1, n-1]$), wywołując funkcję \texttt{std::swap}. Dzięki temu każdy element jest zamieniany dokładnie jeden raz, a~operacja nie wymaga alokacji dodatkowej pamięci ($\mathcal{O}(1)$ pamięci pomocniczej).
+	\item \textbf{Wypełnianie $k$-tej przekątnej (\texttt{diagonalna\_k}):} metoda zeruje cały bufor za pomocą \texttt{std::fill}, a~następnie wyznacza punkt startowy $(x, y)$ oraz długość przekątnej $L = n - |k|$. Dla $k \ge 0$ start następuje od komórki $(k, 0)$ (przekątna główna lub nad nią), natomiast dla $k < 0$ od komórki $(0, -k)$ (przekątna pod główną). Następnie w~pętli wpisywane są kolejne wartości z~tablicy wejściowej na pozycje $(x + i, y + i)$ dla $i \in [0, L-1]$.
+	\item \textbf{Mnożenie macierzy kwadratowych (\texttt{operator*(matrix\& m)}):} ze względu na fakt, że mnożenie macierzy w~miejscu nadpisywałoby wartości potrzebne w~kolejnych krokach obliczania iloczynu skalarnego wierszy i~kolumn, algorytm tworzy tymczasowy bufor \texttt{std::vector<int> wynik(n * n, 0)}. Dla każdej komórki $(x, y)$ obliczana jest suma iloczynów:
+	\begin{equation}
+	C_{y,x} = \sum_{k=0}^{n-1} A_{y,k} \cdot B_{k,x}
+	\end{equation}
+	Po zakończeniu trzech zagnieżdżonych pętli zawartość bufora tymczasowego przepisywana jest do tablicy \texttt{dane} bieżącego obiektu.
+	\item \textbf{Generowanie liczb pseudolosowych (\texttt{losuj}):} wykorzystuje pojedynczą, statyczną instancję generatora Mersenne Twister (\texttt{std::mt19937}) zainicjowanego niedeterministycznym ziarnem z~\texttt{std::random\_device}. Każde wywołanie pobiera kolejną liczbę z~rozkładu jednostajnego \texttt{std::uniform\_int\_distribution<int>(0, maksymalna\_wartosc)}, co zapewnia znacznie lepsze własności statystyczne niż klasyczna funkcja \texttt{rand()}.
+\end{enumerate}
+
+\subsection{Przykład ręcznego wykonania algorytmu mnożenia macierzy} %2.3
+
+\hspace{0.60cm}Aby zilustrować działanie zaimplementowanego algorytmu mnożenia macierzy (\texttt{operator*}), przeanalizujmy przypadek testowy pochodzący bezpośrednio z~programu \texttt{main.cpp} (zmienne \texttt{mnozenie} oraz \texttt{druga} o~wymiarze $2 \times 2$).
+
+\hspace{0.60cm}Należy zwrócić uwagę na konwencję indeksowania przyjętą w~metodzie \texttt{wstaw(x, y, wartosc)}, gdzie pierwszy argument \texttt{x} oznacza numer kolumny, a~drugi argument \texttt{y} oznacza numer wiersza:
+\begin{itemize}
+	\item \texttt{wstaw(0, 0, 1)} $\rightarrow A_{0,0} = 1$ (wiersz $0$, kolumna $0$),
+	\item \texttt{wstaw(1, 0, 2)} $\rightarrow A_{0,1} = 2$ (wiersz $0$, kolumna $1$),
+	\item \texttt{wstaw(0, 1, 3)} $\rightarrow A_{1,0} = 3$ (wiersz $1$, kolumna $0$),
+	\item \texttt{wstaw(1, 1, 4)} $\rightarrow A_{1,1} = 4$ (wiersz $1$, kolumna $1$).
+\end{itemize}
+
+\hspace{0.60cm}Analogicznie dla drugiej macierzy otrzymujemy dwie macierze wejściowe $A$ oraz $B$:
+\begin{equation}
+A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}, \qquad
+B = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}
+\end{equation}
+
+\hspace{0.60cm}Iloczyn macierzy $C = A \cdot B$ obliczamy mnożąc elementy każdego wiersza macierzy $A$ przez odpowiadające im elementy każdej kolumny macierzy $B$, a~następnie sumując otrzymane iloczyny:
+\begin{align}
+c_{0,0} &= a_{0,0} \cdot b_{0,0} + a_{0,1} \cdot b_{1,0} = 1 \cdot 5 + 2 \cdot 7 = 5 + 14 = 19 \\
+c_{0,1} &= a_{0,0} \cdot b_{0,1} + a_{0,1} \cdot b_{1,1} = 1 \cdot 6 + 2 \cdot 8 = 6 + 16 = 22 \\
+c_{1,0} &= a_{1,0} \cdot b_{0,0} + a_{1,1} \cdot b_{1,0} = 3 \cdot 5 + 4 \cdot 7 = 15 + 28 = 43 \\
+c_{1,1} &= a_{1,0} \cdot b_{0,1} + a_{1,1} \cdot b_{1,1} = 3 \cdot 6 + 4 \cdot 8 = 18 + 32 = 50
+\end{align}
+
+\hspace{0.60cm}W~rezultacie macierz wynikowa $C$ przyjmuje postać:
+\begin{equation}
+C = \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix}
+\end{equation}
+W~implementacji w~klasie \texttt{matrix} wartości te zapisywane są najpierw w~wektorze pomocniczym \texttt{wynik = \{19, 22, 43, 50\}}, a~po zakończeniu obliczeń kopiowane do tablicy \texttt{dane} lewego obiektu (\texttt{mnozenie}), co jest w~pełni zgodne z~wynikiem wyświetlanym na konsoli podczas testu.
+
+\subsection{Opis wykorzystanych narzędzi programistycznych i~wspomagających} %2.4
+
+\hspace{0.60cm}W~procesie wytwarzania, kompilacji oraz weryfikacji oprogramowania wykorzystano zestaw nowoczesnych narzędzi inżynierskich oraz asystentów opartych na sztucznej inteligencji:
+
+\begin{itemize}
+	\item \textbf{Microsoft Visual Studio oraz kompilator MSVC (\texttt{v145}):} zintegrowane środowisko programistyczne (IDE) wykorzystane do zarządzania strukturą rozwiązania (\texttt{Matrix.slnx}, \texttt{Matrix.vcxproj}), edycji kodu źródłowego, debugowania oraz kompilacji projektu w~standardzie C++20 dla platform docelowych \texttt{x86} i~\texttt{x64}.
+	\item \textbf{Narzędzia AI -- GitHub Copilot oraz reguły kontekstowe (\texttt{copilot-instructions.md}):} w~projekcie zastosowano wsparcie asystenta programowania opartego na sztucznej inteligencji, sterowanego dedykowanym plikiem instrukcji projektowych \texttt{copilot-instructions.md}. Wykorzystanie narzędzia AI pozwoliło na szybką identyfikację i~rozwiązanie problemu niejednoznaczności przeładowania operatorów w~standardzie C++20 (błąd kompilatora \texttt{C2666: matrix::operator==: przeciążone funkcje mają podobne konwersje}) poprzez narzucenie reguły implementacji operatora równości jako symetrycznej funkcji zaprzyjaźnionej \texttt{bool operator==(const matrix\& lewa, const matrix\& prawa)}.
+	\item \textbf{System składu tekstu \LaTeX:} narzędzie użyte do przygotowania profesjonalnej dokumentacji technicznej projektu, umożliwiające precyzyjne formatowanie wzorów matematycznych, macierzy, tabel oraz listingów kodu źródłowego w~języku C++.
+\end{itemize}

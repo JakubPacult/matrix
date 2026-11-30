@@ -1,0 +1,67 @@
+\newpage
+\section{Ogólne określenie wymagań}		%1
+%Określenie celu pracy, co chcemy uzyskać, jakie przewidujemy wyniki
+
+\hspace{0.60cm}Celem pracy jest zaprojektowanie, implementacja oraz weryfikacja w~języku C++20 klasy \texttt{matrix}, reprezentującej macierz kwadratową liczb całkowitych o~wymiarze $n \times n$. Zadanie obejmuje stworzenie kompletnego, samowystarczalnego modułu programistycznego w~środowisku Microsoft Visual Studio (rozwiązanie \texttt{Matrix.slnx}), zapewniającego bezpieczne zarządzanie pamięcią dynamiczną oraz intuicyjny interfejs programistyczny oparty na przeciążaniu operatorów i~kaskadowym wywoływaniu metod.
+
+\hspace{0.60cm}W~ramach realizacji projektu założono osiągnięcie następujących rezultatów funkcjonalnych oraz technicznych:
+\begin{itemize}
+	\item \textbf{Bezpieczne zarządzanie pamięcią (RAII):} przechowywanie elementów macierzy w~jednowymiarowym, ciągłym bloku pamięci dynamicznej zarządzanym przez inteligentny wskaźnik \texttt{std::unique\_ptr<int[]>}, co całkowicie eliminuje ryzyko wycieków pamięci bez konieczności ręcznego zwalniania zasobów w~destruktorze.
+	\item \textbf{Elastyczna inicjalizacja i~modyfikacja struktury:} obsługa tworzenia macierzy pustych, zerowanych, kopiowanych głęboko (\textit{deep copy}), inicjalizowanych z~zewnętrznych tablic jednowymiarowych oraz dynamicznie realokowanych metodą \texttt{alokuj(int n)}.
+	\item \textbf{Zestaw metod generujących i~przekształcających:} dostarczenie funkcji realizujących transpozycję w~miejscu (\texttt{dowroc}), wypełnianie wzorcami specjalnymi (macierz jednostkowa, trójkątna górna i~dolna, szachownica, dowolna $k$-ta przekątna, wskazany wiersz lub kolumna) oraz generowanie wartości pseudolosowych za pomocą silnika Mersenne Twister (\texttt{std::mt19937}).
+	\item \textbf{Bogaty zestaw przeciążonych operatorów:} umożliwienie wykonywania operacji arytmetycznych macierz--macierz oraz macierz--skalar (zarówno prawo-, jak i~lewostronnych dzięki funkcjom zaprzyjaźnionym), operatorów przypisania złożonego, postinkrementacji, postdekrementacji, skalowania operatorem funkcyjnym \texttt{operator()(double)}, strumieniowego wypisywania (\texttt{operator<<}) oraz relacji porównania (\texttt{==}, \texttt{>}, \texttt{<}).
+	\item \textbf{Weryfikacja poprawności działania:} opracowanie programu testującego (\texttt{main.cpp}), który w~sposób systematyczny sprawdza wszystkie konstruktory, metody oraz operatory klasy \texttt{matrix} na przygotowanych zestawach danych.
+\end{itemize}
+
+\subsection{Specyfikacja funkcjonalna projektu}  %1.1       
+
+\hspace{0.60cm}Projekt został podzielony na warstwę deklaracji interfejsu (\texttt{matrix.h}), warstwę implementacji logiki (\texttt{matrix.cpp}) oraz warstwę testową (\texttt{main.cpp}). Kluczowym założeniem projektowym było odwzorowanie dwuwymiarowych współrzędnych kolumny $x$ oraz wiersza $y$ na liniowy indeks w~tablicy jednowymiarowej w~układzie wierszowym (\textit{row-major order}) zgodnie ze wzorem:
+\begin{equation}
+\text{indeks}(x, y) = y \cdot \text{zaalokowany\_rozmiar} + x
+\end{equation}
+Takie rozwiązanie gwarantuje spójność danych w~pamięci operacyjnej oraz upraszcza operacje kopiowania i~zerowania bloków pamięci za pomocą algorytmu \texttt{std::fill}.
+
+\begin{tabela}
+	{Zestawienie głównych wymagań funkcjonalnych klasy \texttt{matrix}}
+	{Zestawienie głównych wymagań funkcjonalnych klasy \texttt{matrix}}
+	{
+		\begin{tabular}{|l|l|p{6.5cm}|} \hline
+			\textbf{Kategoria} & \textbf{Elementy interfejsu} & \textbf{Oczekiwany rezultat działania} \\ \hline
+			Zarządzanie pamięcią & Konstruktory, \texttt{alokuj} & Automatyczna alokacja bloku $n^2$ liczb całkowitych i~głębokie kopiowanie danych. \\ \hline
+			Dostęp i~transformacje & \texttt{wstaw}, \texttt{pokaz}, \texttt{dowroc} & Odczyt i~zapis komórek z~kontrolą zakresu oraz transpozycja macierzy w~miejscu. \\ \hline
+			Wzorce i~losowanie & \texttt{diagonalna\_k}, \texttt{szachownica}, \texttt{losuj} & Generowanie macierzy o~zadanej strukturze lub z~rozkładu jednostajnego $[0, x]$. \\ \hline
+			Arytmetyka & \texttt{+}, \texttt{-}, \texttt{*}, \texttt{+=}, \texttt{-=}, \texttt{*=}, \texttt{()}, \texttt{++}, \texttt{--} & Wykonywanie obliczeń macierzowych i~skalarnych z~obsługą wywołań łańcuchowych. \\ \hline
+			Relacje i~wyjście & \texttt{==}, \texttt{>}, \texttt{<}, \texttt{<<} & Porównywanie zawartości lub sum elementów oraz formatowany wydruk na strumień. \\ \hline
+		\end{tabular}
+	}
+	\label{tab:wymagania_matrix}
+\end{tabela}
+
+\hspace{0.60cm}Tabela \ref{tab:wymagania_matrix} (s. \pageref{tab:wymagania_matrix}) podsumowuje podstawowe grupy wymagań zrealizowanych w~ramach biblioteki. Przykładowy sposób deklaracji struktury klasy oraz jej pól prywatnych przedstawia kod \ref{lst:matrix-h} (s. \pageref{lst:matrix-h}).
+
+\begin{lstlisting}[caption=Deklaracja pól prywatnych i~wybranych metod klasy \texttt{matrix} w~pliku \texttt{matrix.h}, label={lst:matrix-h}, language=C++]
+class matrix {
+private:
+    int n;                                  // aktualny logiczny rozmiar macierzy (n x n)
+    int zaalokowany_rozmiar;                // faktyczny zaalokowany wymiar
+    std::unique_ptr<int[]> dane;            // ciągła tablica dynamiczna
+
+public:
+    matrix(void);
+    matrix(int n);
+    matrix(int n, int* t);
+    matrix(matrix& m);
+    ~matrix(void);
+
+    matrix& alokuj(int n);
+    matrix& wstaw(int x, int y, int wartosc);
+    int pokaz(int x, int y);
+    matrix& dowroc(void);
+};
+\end{lstlisting}
+
+\subsection{Środowisko uruchomieniowe i~przewidywane wyniki}  %1.2
+
+\hspace{0.60cm}Projekt skonfigurowano w~środowisku Microsoft Visual Studio z~wykorzystaniem zestawu narzędzi kompilatora \texttt{v145} oraz standardu języka C++20 (\texttt{stdcpp20}) dla architektur \texttt{x86} oraz \texttt{x64}. Zastosowano ponadto mechanizm \texttt{EnableSegmentHeap} w~manifeście aplikacji w~celu optymalizacji przydziału pamięci na platformie Windows.
+
+\hspace{0.60cm}Przewidywanym wynikiem uruchomienia programu testowego (\texttt{main.cpp}) jest bezbłędna kompilacja (z~uwzględnieniem poprawnej, symetrycznej sygnatury operatora porównania \texttt{operator==(const matrix\&, const matrix\&)} eliminującej błąd kompilatora \texttt{C2666}) oraz wygenerowanie na standardowym wyjściu czytelnego raportu potwierdzającego poprawność wszystkich przekształceń macierzowych, operacji arytmetycznych i~relacji porównania.

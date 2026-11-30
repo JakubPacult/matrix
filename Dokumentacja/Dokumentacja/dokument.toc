@@ -1,0 +1,20 @@
+\babel@toc {polish}{}\relax 
+\contentsline {section}{\numberline {1}Ogólne określenie wymagań}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Specyfikacja funkcjonalna projektu}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Środowisko uruchomieniowe i~przewidywane wyniki}{5}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Analiza problemu}{6}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Zastosowania macierzy i~algorytmów macierzowych}{6}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Sposób działania programu i~kluczowych algorytmów}{6}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Przykład ręcznego wykonania algorytmu mnożenia macierzy}{8}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Opis wykorzystanych narzędzi programistycznych i~wspomagających}{9}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Projektowanie}{10}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Dobór języka programowania, środowiska oraz bibliotek}{10}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Szczegółowe ustawienia kompilatora i~konfiguracji projektu}{11}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Diagram klasy \texttt {matrix} oraz schemat działania algorytmu}{11}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Sposób wykorzystania narzędzia AI w~procesie projektowania}{13}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Implementacja}{15}{section.4}%
+\contentsline {section}{\numberline {5}Wnioski}{16}{section.5}%
+\contentsline {section}{Literatura}{17}{section.5}%
+\contentsline {section}{Spis rysunków}{17}{section.5}%
+\contentsline {section}{Spis tabel}{18}{section.5}%
+\contentsline {section}{Spis listingów}{19}{section.5}%
