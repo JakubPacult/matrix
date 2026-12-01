@@ -21,21 +21,20 @@
 \end{equation}
 Takie rozwiązanie gwarantuje spójność danych w~pamięci operacyjnej oraz upraszcza operacje kopiowania i~zerowania bloków pamięci za pomocą algorytmu \texttt{std::fill}.
 
-\begin{tabela}
-	{Zestawienie głównych wymagań funkcjonalnych klasy \texttt{matrix}}
-	{Zestawienie głównych wymagań funkcjonalnych klasy \texttt{matrix}}
-	{
-		\begin{tabular}{|l|l|p{6.5cm}|} \hline
-			\textbf{Kategoria} & \textbf{Elementy interfejsu} & \textbf{Oczekiwany rezultat działania} \\ \hline
-			Zarządzanie pamięcią & Konstruktory, \texttt{alokuj} & Automatyczna alokacja bloku $n^2$ liczb całkowitych i~głębokie kopiowanie danych. \\ \hline
-			Dostęp i~transformacje & \texttt{wstaw}, \texttt{pokaz}, \texttt{dowroc} & Odczyt i~zapis komórek z~kontrolą zakresu oraz transpozycja macierzy w~miejscu. \\ \hline
-			Wzorce i~losowanie & \texttt{diagonalna\_k}, \texttt{szachownica}, \texttt{losuj} & Generowanie macierzy o~zadanej strukturze lub z~rozkładu jednostajnego $[0, x]$. \\ \hline
-			Arytmetyka & \texttt{+}, \texttt{-}, \texttt{*}, \texttt{+=}, \texttt{-=}, \texttt{*=}, \texttt{()}, \texttt{++}, \texttt{--} & Wykonywanie obliczeń macierzowych i~skalarnych z~obsługą wywołań łańcuchowych. \\ \hline
-			Relacje i~wyjście & \texttt{==}, \texttt{>}, \texttt{<}, \texttt{<<} & Porównywanie zawartości lub sum elementów oraz formatowany wydruk na strumień. \\ \hline
-		\end{tabular}
-	}
+\begin{table}[htbp]
+	\centering
+	\caption{Zestawienie głównych wymagań funkcjonalnych klasy \texttt{matrix}}
 	\label{tab:wymagania_matrix}
-\end{tabela}
+	\begin{tabular}{|l|p{4.2cm}|p{6.5cm}|}
+		\hline
+		\textbf{Kategoria} & \textbf{Elementy interfejsu} & \textbf{Oczekiwany rezultat działania} \\ \hline
+		Zarządzanie pamięcią & Konstruktory, \texttt{alokuj} & Automatyczna alokacja bloku $n^2$ liczb całkowitych i~głębokie kopiowanie danych. \\ \hline
+		Dostęp i~transformacje & \texttt{wstaw}, \texttt{pokaz}, \texttt{dowroc} & Odczyt i~zapis komórek z~kontrolą zakresu oraz transpozycja macierzy w~miejscu. \\ \hline
+		Wzorce i~losowanie & \texttt{diagonalna\_k}, \texttt{szachownica}, \texttt{losuj} & Generowanie macierzy o~zadanej strukturze lub z~rozkładu jednostajnego $[0, x]$. \\ \hline
+		Arytmetyka & \texttt{+}, \texttt{-}, \texttt{*}, \texttt{+=}, \texttt{-=}, \texttt{*=}, \texttt{()}, \texttt{++}, \texttt{--} & Wykonywanie obliczeń macierzowych i~skalarnych z~obsługą wywołań łańcuchowych. \\ \hline
+		Relacje i~wyjście & \texttt{==}, \texttt{>}, \texttt{<}, \texttt{<<} & Porównywanie zawartości lub sum elementów oraz formatowany wydruk na strumień. \\ \hline
+	\end{tabular}
+\end{table}
 
 \hspace{0.60cm}Tabela \ref{tab:wymagania_matrix} (s. \pageref{tab:wymagania_matrix}) podsumowuje podstawowe grupy wymagań zrealizowanych w~ramach biblioteki. Przykładowy sposób deklaracji struktury klasy oraz jej pól prywatnych przedstawia kod \ref{lst:matrix-h} (s. \pageref{lst:matrix-h}).
 

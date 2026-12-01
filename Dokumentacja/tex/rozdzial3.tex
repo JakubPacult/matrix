@@ -23,26 +23,26 @@
 
 \hspace{0.60cm}Konfiguracja budowania została zdefiniowana w~pliku projektu MSBuild (\texttt{Matrix.vcxproj}) podpiętym do rozwiązania \texttt{Matrix.slnx}. Projekt skonfigurowano dla czterech wariantów budowania: \texttt{Debug|Win32}, \texttt{Release|Win32}, \texttt{Debug|x64} oraz \texttt{Release|x64}. Najważniejsze parametry kompilacji i~konsolidacji zestawiono w~tabeli \ref{tab:ustawienia_kompilatora} (s. \pageref{tab:ustawienia_kompilatora}).
 
-\begin{tabela}
-	{Szczegółowe ustawienia kompilatora i~linkera w~pliku \texttt{Matrix.vcxproj}}
-	{Szczegółowe ustawienia kompilatora i~linkera w~pliku \texttt{Matrix.vcxproj}}
-	{
-		\begin{tabular}{|l|l|p{6.2cm}|} \hline
-			\textbf{Parametr MSBuild} & \textbf{Wartość} & \textbf{Znaczenie dla budowania projektu} \\ \hline
-			\texttt{ConfigurationType} & \texttt{Application} & Kompilacja projektu do postaci wykonywalnego pliku \texttt{.exe}. \\ \hline
-			\texttt{PlatformToolset} & \texttt{v145} & Zestaw narzędzi kompilatora Microsoft Visual C++. \\ \hline
-			\texttt{LanguageStandard} & \texttt{stdcpp20} & Wymuszenie zgodności ze standardem ISO C++20. \\ \hline
-			\texttt{ConformanceMode} & \texttt{true} & Ścisła zgodność ze standardem języka C++ (wyłączenie niestandardowych rozszerzeń). \\ \hline
-			\texttt{WarningLevel} & \texttt{Level3} & Poziom ostrzeżeń kompilatora wykrywający potencjalne błędy typów i~konwersji. \\ \hline
-			\texttt{SDLCheck} & \texttt{true} & Włączenie dodatkowych kontroli bezpieczeństwa podczas kompilacji i~wykonania. \\ \hline
-			\texttt{CharacterSet} & \texttt{Unicode} & Domyślne kodowanie znaków Unicode w~środowisku Windows. \\ \hline
-			\texttt{SubSystem} & \texttt{Console} & Uruchamianie aplikacji w~trybie konsolowym. \\ \hline
-			\texttt{WholeProgramOptimization} & \texttt{true} (\texttt{Release}) & Optymalizacja całego programu i~łączenie na poziomie kodu wynikowego w~wersji wydaniowej. \\ \hline
-			\texttt{EnableSegmentHeap} & \texttt{true} & Aktywacja nowoczesnego stertowego menedżera pamięci systemu Windows (Segment Heap) w~manifeście aplikacji. \\ \hline
-		\end{tabular}
-	}
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Wybrane ustawienia kompilatora i~linkera w~pliku \texttt{Matrix.vcxproj}}
 	\label{tab:ustawienia_kompilatora}
-\end{tabela}
+	\begin{tabular}{|l|l|p{6.5cm}|}
+		\hline
+		\textbf{Parametr MSBuild} & \textbf{Wartość} & \textbf{Znaczenie} \\ \hline
+		\texttt{ConfigurationType} & \texttt{Application} & Budowanie pliku wykonywalnego \texttt{.exe}. \\ \hline
+		\texttt{PlatformToolset} & \texttt{v145} & Zestaw narzędzi kompilatora MSVC. \\ \hline
+		\texttt{LanguageStandard} & \texttt{stdcpp20} & Standard języka ISO C++20. \\ \hline
+		\texttt{ConformanceMode} & \texttt{true} & Ścisła zgodność ze standardem C++. \\ \hline
+		\texttt{WarningLevel} & \texttt{Level3} & Wykrywanie ostrzeżeń typów i~konwersji. \\ \hline
+		\texttt{SDLCheck} & \texttt{true} & Dodatkowe kontrole bezpieczeństwa. \\ \hline
+		\texttt{CharacterSet} & \texttt{Unicode} & Kodowanie znaków Unicode w~Windows. \\ \hline
+		\texttt{SubSystem} & \texttt{Console} & Aplikacja konsolowa. \\ \hline
+		\texttt{WholeProgramOptimization} & \texttt{true} (\texttt{Release}) & Optymalizacja całego programu w~\texttt{Release}. \\ \hline
+		\texttt{EnableSegmentHeap} & \texttt{true} & Aktywacja menedżera pamięci Segment Heap. \\ \hline
+	\end{tabular}
+\end{table}
 
 \subsection{Diagram klasy \texttt{matrix} oraz schemat działania algorytmu} %3.3
 
