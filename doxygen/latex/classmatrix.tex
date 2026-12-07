@@ -1,0 +1,686 @@
+\doxysection{matrix Class Reference}
+\hypertarget{classmatrix}{}\label{classmatrix}\index{matrix@{matrix}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classmatrix_a85978e41fe0877b998858c90f9476e14}\label{classmatrix_a85978e41fe0877b998858c90f9476e14} 
+{\bfseries matrix} (void)
+\begin{DoxyCompactList}\small\item\em Tworzy pustą macierz o rozmiarze 0 x 0. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix_a42349ef84ab5a2a1f52801c2a20cdf84}{matrix}} (int n)
+\begin{DoxyCompactList}\small\item\em Tworzy macierz kwadratową o podanym rozmiarze. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix_aeefd2c5a07176e714e07a73e91ca4e8d}{matrix}} (int n, int \texorpdfstring{$\ast$}{*}t)
+\begin{DoxyCompactList}\small\item\em Tworzy macierz i kopiuje do niej dane z tablicy. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix_a15411dc52976731b5bc53c366688b3e4}{matrix}} (\doxymbox{\hyperlink{classmatrix}{matrix}} \&m)
+\begin{DoxyCompactList}\small\item\em Tworzy kopię istniejącej macierzy. \end{DoxyCompactList}\item 
+\Hypertarget{classmatrix_af888c11d72f0734e98744598c0150ae6}\label{classmatrix_af888c11d72f0734e98744598c0150ae6} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}matrix} (void)
+\begin{DoxyCompactList}\small\item\em Zwalnia pamięć zajmowaną przez macierz. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_a7b944bf7f5476dace7ef21b5701fca36}{alokuj}} (int n)
+\begin{DoxyCompactList}\small\item\em Przydziela pamięć dla macierzy i zeruje jej elementy. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_a31963b63c69325251b6c13f8255d9f41}{wstaw}} (int x, int y, int wartosc)
+\begin{DoxyCompactList}\small\item\em Wstawia wartość pod wskazane współrzędne. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{classmatrix_a94ef42c920c59a1646ba53ed99335c3f}{pokaz}} (int x, int y)
+\begin{DoxyCompactList}\small\item\em Odczytuje wartość elementu macierzy. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_ad112d7f1e92a35e9a7e01d76dd0fcbaf}{dowroc}} (void)
+\begin{DoxyCompactList}\small\item\em Wykonuje transpozycję macierzy. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_a180282e5416dbd46910b7b8aa605cd8b}{losuj}} (void)
+\begin{DoxyCompactList}\small\item\em Wypełnia macierz losowymi wartościami z zakresu od 0 do 9. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_a935f1073712587900e361af698db437c}{losuj}} (int x)
+\begin{DoxyCompactList}\small\item\em Wypełnia macierz losowymi wartościami. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_aab5fade1c48b61a144ad8e25ae4f302a}{diagonalna}} (int \texorpdfstring{$\ast$}{*}t)
+\begin{DoxyCompactList}\small\item\em Tworzy macierz diagonalną. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_a08fcafa4e7c0166bb321b517a4222d13}{diagonalna\+\_\+k}} (int k, int \texorpdfstring{$\ast$}{*}t)
+\begin{DoxyCompactList}\small\item\em Wypełnia wskazaną diagonalę wartościami. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_aa297997cefcb0d7c3330f2f3389b1d1a}{kolumna}} (int x, int \texorpdfstring{$\ast$}{*}t)
+\begin{DoxyCompactList}\small\item\em Wypełnia wskazaną kolumnę wartościami. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_a768ffade13a139c0e0fb522c2c7ba4b2}{wiersz}} (int y, int \texorpdfstring{$\ast$}{*}t)
+\begin{DoxyCompactList}\small\item\em Wypełnia wskazany wiersz wartościami. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_a262c9c863adc27b315b7e70f807c3253}{przekatna}} (void)
+\begin{DoxyCompactList}\small\item\em Tworzy macierz jednostkową. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_afc036f6e1c9a6872814924c2f1d505a0}{pod\+\_\+przekatna}} (void)
+\begin{DoxyCompactList}\small\item\em Wypełnia jedynkami elementy pod główną przekątną. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_aa2ada7403e667cf32590040ab737d98e}{nad\+\_\+przekatna}} (void)
+\begin{DoxyCompactList}\small\item\em Wypełnia jedynkami elementy nad główną przekątną. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_a77692f56383d165debe1f9f1d1dff433}{szachownica}} (void)
+\begin{DoxyCompactList}\small\item\em Tworzy wzór szachownicy z wartości 0 i 1. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_a8326ab4e1686f57ab59a6700a583c2f9}{operator+}} (\doxymbox{\hyperlink{classmatrix}{matrix}} \&m)
+\begin{DoxyCompactList}\small\item\em Dodaje elementy dwóch macierzy. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_a24c54954e216cb172b27ff8e12fe5fd8}{operator\texorpdfstring{$\ast$}{*}}} (\doxymbox{\hyperlink{classmatrix}{matrix}} \&m)
+\begin{DoxyCompactList}\small\item\em Mnoży bieżącą macierz przez inną macierz. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_acd9b9ed9da0ebab5e510dd93eaeed60c}{operator+}} (int a)
+\begin{DoxyCompactList}\small\item\em Dodaje skalar do każdego elementu macierzy. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_afed596d22e75cad1eaaa6670660ac6d0}{operator\texorpdfstring{$\ast$}{*}}} (int a)
+\begin{DoxyCompactList}\small\item\em Mnoży każdy element macierzy przez skalar. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_a37a81117b54beacd66c3df8bc7422fce}{operator-\/}} (int a)
+\begin{DoxyCompactList}\small\item\em Odejmuje skalar od każdego elementu macierzy. \end{DoxyCompactList}\item 
+\Hypertarget{classmatrix_a82067ae69b13c6cc657136eed6bb98c7}\label{classmatrix_a82067ae69b13c6cc657136eed6bb98c7} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& {\bfseries operator++} (int)
+\begin{DoxyCompactList}\small\item\em Zwiększa każdy element macierzy o 1. \end{DoxyCompactList}\item 
+\Hypertarget{classmatrix_a47d81e0d75a2eccd74ba4f9881e59a59}\label{classmatrix_a47d81e0d75a2eccd74ba4f9881e59a59} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& {\bfseries operator-\/-\/} (int)
+\begin{DoxyCompactList}\small\item\em Zmniejsza każdy element macierzy o 1. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_a08c68be61d5f1778e80bdc40ccd559d5}{operator+=}} (int a)
+\begin{DoxyCompactList}\small\item\em Dodaje skalar do macierzy i zapisuje wynik. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_a47ae9966139ba04f06029ccfd8e519b5}{operator-\/=}} (int a)
+\begin{DoxyCompactList}\small\item\em Odejmuje skalar od macierzy i zapisuje wynik. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_a14075d1440db6f6b9f9c7d5635392e4f}{operator\texorpdfstring{$\ast$}{*}=}} (int a)
+\begin{DoxyCompactList}\small\item\em Mnoży macierz przez skalar i zapisuje wynik. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& \doxymbox{\hyperlink{classmatrix_ae60602b74d4e5ab934121f9c6c9cac85}{operator()}} (double)
+\begin{DoxyCompactList}\small\item\em Mnoży każdy element macierzy przez podaną wartość. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{classmatrix_a205404680c7bfb0cca3c2d20a229e853}{operator$>$}} (const \doxymbox{\hyperlink{classmatrix}{matrix}} \&m)
+\begin{DoxyCompactList}\small\item\em Porównuje macierze na podstawie rozmiaru lub sumy elementów. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{classmatrix_a928e4e42fb07cd5327a359393bcf2530}{operator$<$}} (const \doxymbox{\hyperlink{classmatrix}{matrix}} \&m)
+\begin{DoxyCompactList}\small\item\em Porównuje macierze na podstawie rozmiaru lub sumy elementów. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \doxymbox{\hyperlink{classmatrix_a711f1d52f70d592dcf2670c3fc7598a9}{operator+}} (int a, \doxymbox{\hyperlink{classmatrix}{matrix}} \&m)
+\begin{DoxyCompactList}\small\item\em Dodaje skalar do macierzy. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \doxymbox{\hyperlink{classmatrix_a4cdb71e0bc2dd8f4f07302f5bb1056a6}{operator\texorpdfstring{$\ast$}{*}}} (int a, \doxymbox{\hyperlink{classmatrix}{matrix}} \&m)
+\begin{DoxyCompactList}\small\item\em Mnoży macierz przez skalar. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \doxymbox{\hyperlink{classmatrix_ac7bc63f68e73ed544fc255561975cfac}{operator-\/}} (int a, \doxymbox{\hyperlink{classmatrix}{matrix}} \&m)
+\begin{DoxyCompactList}\small\item\em Odejmuje elementy macierzy od skalara. \end{DoxyCompactList}\item 
+std::\+ostream \& \doxymbox{\hyperlink{classmatrix_a625fd7d8de973b022b66a66b403c636d}{operator$<$$<$}} (std::\+ostream \&o, \doxymbox{\hyperlink{classmatrix}{matrix}} \&m)
+\begin{DoxyCompactList}\small\item\em Zapisuje macierz do strumienia wyjściowego. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{classmatrix_a4c4c6764186a52e8313cdccd04a18f79}{operator==}} (const \doxymbox{\hyperlink{classmatrix}{matrix}} \&lewa, const \doxymbox{\hyperlink{classmatrix}{matrix}} \&prawa)
+\begin{DoxyCompactList}\small\item\em Sprawdza równość dwóch macierzy. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{classmatrix_doc-constructors}
+\Hypertarget{classmatrix_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classmatrix_a42349ef84ab5a2a1f52801c2a20cdf84}\index{matrix@{matrix}!matrix@{matrix}}
+\index{matrix@{matrix}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{matrix()}{matrix()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classmatrix_a42349ef84ab5a2a1f52801c2a20cdf84} 
+matrix::\+matrix (\begin{DoxyParamCaption}\item[{int}]{rozmiar}{}\end{DoxyParamCaption})}
+
+
+
+Tworzy macierz kwadratową o podanym rozmiarze. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rozmiar} & Liczba wierszy i kolumn macierzy. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classmatrix_aeefd2c5a07176e714e07a73e91ca4e8d}\index{matrix@{matrix}!matrix@{matrix}}
+\index{matrix@{matrix}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{matrix()}{matrix()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classmatrix_aeefd2c5a07176e714e07a73e91ca4e8d} 
+matrix::\+matrix (\begin{DoxyParamCaption}\item[{int}]{rozmiar}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
+
+
+
+Tworzy macierz i kopiuje do niej dane z tablicy. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rozmiar} & Liczba wierszy i kolumn macierzy. \\
+\hline
+{\em t} & Tablica wartości początkowych. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classmatrix_a15411dc52976731b5bc53c366688b3e4}\index{matrix@{matrix}!matrix@{matrix}}
+\index{matrix@{matrix}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{matrix()}{matrix()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classmatrix_a15411dc52976731b5bc53c366688b3e4} 
+matrix::\+matrix (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{m}{}\end{DoxyParamCaption})}
+
+
+
+Tworzy kopię istniejącej macierzy. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Macierz źródłowa. \\
+\hline
+\end{DoxyParams}
+
+
+\label{classmatrix_doc-func-members}
+\Hypertarget{classmatrix_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classmatrix_a7b944bf7f5476dace7ef21b5701fca36}\index{matrix@{matrix}!alokuj@{alokuj}}
+\index{alokuj@{alokuj}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{alokuj()}{alokuj()}}
+{\footnotesize\ttfamily \label{classmatrix_a7b944bf7f5476dace7ef21b5701fca36} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+alokuj (\begin{DoxyParamCaption}\item[{int}]{rozmiar}{}\end{DoxyParamCaption})}
+
+
+
+Przydziela pamięć dla macierzy i zeruje jej elementy. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rozmiar} & Nowy rozmiar macierzy. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_aab5fade1c48b61a144ad8e25ae4f302a}\index{matrix@{matrix}!diagonalna@{diagonalna}}
+\index{diagonalna@{diagonalna}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{diagonalna()}{diagonalna()}}
+{\footnotesize\ttfamily \label{classmatrix_aab5fade1c48b61a144ad8e25ae4f302a} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+diagonalna (\begin{DoxyParamCaption}\item[{int \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
+
+
+
+Tworzy macierz diagonalną. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Tablica wartości głównej przekątnej. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a08fcafa4e7c0166bb321b517a4222d13}\index{matrix@{matrix}!diagonalna\_k@{diagonalna\_k}}
+\index{diagonalna\_k@{diagonalna\_k}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{diagonalna\_k()}{diagonalna\_k()}}
+{\footnotesize\ttfamily \label{classmatrix_a08fcafa4e7c0166bb321b517a4222d13} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+diagonalna\+\_\+k (\begin{DoxyParamCaption}\item[{int}]{k}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
+
+
+
+Wypełnia wskazaną diagonalę wartościami. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em k} & Numer diagonali względem głównej przekątnej. \\
+\hline
+{\em t} & Tablica wartości diagonali. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_ad112d7f1e92a35e9a7e01d76dd0fcbaf}\index{matrix@{matrix}!dowroc@{dowroc}}
+\index{dowroc@{dowroc}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{dowroc()}{dowroc()}}
+{\footnotesize\ttfamily \label{classmatrix_ad112d7f1e92a35e9a7e01d76dd0fcbaf} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+dowroc (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Wykonuje transpozycję macierzy. 
+
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_aa297997cefcb0d7c3330f2f3389b1d1a}\index{matrix@{matrix}!kolumna@{kolumna}}
+\index{kolumna@{kolumna}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{kolumna()}{kolumna()}}
+{\footnotesize\ttfamily \label{classmatrix_aa297997cefcb0d7c3330f2f3389b1d1a} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+kolumna (\begin{DoxyParamCaption}\item[{int}]{x}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
+
+
+
+Wypełnia wskazaną kolumnę wartościami. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Indeks kolumny. \\
+\hline
+{\em t} & Tablica wartości. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a935f1073712587900e361af698db437c}\index{matrix@{matrix}!losuj@{losuj}}
+\index{losuj@{losuj}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{losuj()}{losuj()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classmatrix_a935f1073712587900e361af698db437c} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+losuj (\begin{DoxyParamCaption}\item[{int}]{maksymalna\+\_\+wartosc}{}\end{DoxyParamCaption})}
+
+
+
+Wypełnia macierz losowymi wartościami. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em maksymalna\+\_\+wartosc} & Maksymalna losowana wartość. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a180282e5416dbd46910b7b8aa605cd8b}\index{matrix@{matrix}!losuj@{losuj}}
+\index{losuj@{losuj}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{losuj()}{losuj()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classmatrix_a180282e5416dbd46910b7b8aa605cd8b} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+losuj (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Wypełnia macierz losowymi wartościami z zakresu od 0 do 9. 
+
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_aa2ada7403e667cf32590040ab737d98e}\index{matrix@{matrix}!nad\_przekatna@{nad\_przekatna}}
+\index{nad\_przekatna@{nad\_przekatna}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{nad\_przekatna()}{nad\_przekatna()}}
+{\footnotesize\ttfamily \label{classmatrix_aa2ada7403e667cf32590040ab737d98e} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+nad\+\_\+przekatna (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Wypełnia jedynkami elementy nad główną przekątną. 
+
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_ae60602b74d4e5ab934121f9c6c9cac85}\index{matrix@{matrix}!operator()@{operator()}}
+\index{operator()@{operator()}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}}
+{\footnotesize\ttfamily \label{classmatrix_ae60602b74d4e5ab934121f9c6c9cac85} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+operator() (\begin{DoxyParamCaption}\item[{double}]{x}{}\end{DoxyParamCaption})}
+
+
+
+Mnoży każdy element macierzy przez podaną wartość. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Współczynnik mnożenia. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_afed596d22e75cad1eaaa6670660ac6d0}\index{matrix@{matrix}!operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}}
+\index{operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}()}{operator*()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classmatrix_afed596d22e75cad1eaaa6670660ac6d0} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+operator\texorpdfstring{$\ast$}{*} (\begin{DoxyParamCaption}\item[{int}]{a}{}\end{DoxyParamCaption})}
+
+
+
+Mnoży każdy element macierzy przez skalar. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Skalar. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a24c54954e216cb172b27ff8e12fe5fd8}\index{matrix@{matrix}!operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}}
+\index{operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}()}{operator*()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classmatrix_a24c54954e216cb172b27ff8e12fe5fd8} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+operator\texorpdfstring{$\ast$}{*} (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{m}{}\end{DoxyParamCaption})}
+
+
+
+Mnoży bieżącą macierz przez inną macierz. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Macierz używana w mnożeniu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a14075d1440db6f6b9f9c7d5635392e4f}\index{matrix@{matrix}!operator\texorpdfstring{$\ast$}{*}=@{operator\texorpdfstring{$\ast$}{*}=}}
+\index{operator\texorpdfstring{$\ast$}{*}=@{operator\texorpdfstring{$\ast$}{*}=}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}=()}{operator*=()}}
+{\footnotesize\ttfamily \label{classmatrix_a14075d1440db6f6b9f9c7d5635392e4f} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+operator\texorpdfstring{$\ast$}{*}= (\begin{DoxyParamCaption}\item[{int}]{a}{}\end{DoxyParamCaption})}
+
+
+
+Mnoży macierz przez skalar i zapisuje wynik. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Skalar. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_acd9b9ed9da0ebab5e510dd93eaeed60c}\index{matrix@{matrix}!operator+@{operator+}}
+\index{operator+@{operator+}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator+()}{operator+()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classmatrix_acd9b9ed9da0ebab5e510dd93eaeed60c} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+operator+ (\begin{DoxyParamCaption}\item[{int}]{a}{}\end{DoxyParamCaption})}
+
+
+
+Dodaje skalar do każdego elementu macierzy. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Skalar. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a8326ab4e1686f57ab59a6700a583c2f9}\index{matrix@{matrix}!operator+@{operator+}}
+\index{operator+@{operator+}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator+()}{operator+()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classmatrix_a8326ab4e1686f57ab59a6700a583c2f9} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+operator+ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{m}{}\end{DoxyParamCaption})}
+
+
+
+Dodaje elementy dwóch macierzy. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Macierz dodawana do bieżącej macierzy. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a08c68be61d5f1778e80bdc40ccd559d5}\index{matrix@{matrix}!operator+=@{operator+=}}
+\index{operator+=@{operator+=}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator+=()}{operator+=()}}
+{\footnotesize\ttfamily \label{classmatrix_a08c68be61d5f1778e80bdc40ccd559d5} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+operator+= (\begin{DoxyParamCaption}\item[{int}]{a}{}\end{DoxyParamCaption})}
+
+
+
+Dodaje skalar do macierzy i zapisuje wynik. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Skalar. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a37a81117b54beacd66c3df8bc7422fce}\index{matrix@{matrix}!operator-\/@{operator-\/}}
+\index{operator-\/@{operator-\/}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator-\/()}{operator-()}}
+{\footnotesize\ttfamily \label{classmatrix_a37a81117b54beacd66c3df8bc7422fce} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+operator-\/ (\begin{DoxyParamCaption}\item[{int}]{a}{}\end{DoxyParamCaption})}
+
+
+
+Odejmuje skalar od każdego elementu macierzy. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Skalar. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a47ae9966139ba04f06029ccfd8e519b5}\index{matrix@{matrix}!operator-\/=@{operator-\/=}}
+\index{operator-\/=@{operator-\/=}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator-\/=()}{operator-=()}}
+{\footnotesize\ttfamily \label{classmatrix_a47ae9966139ba04f06029ccfd8e519b5} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+operator-\/= (\begin{DoxyParamCaption}\item[{int}]{a}{}\end{DoxyParamCaption})}
+
+
+
+Odejmuje skalar od macierzy i zapisuje wynik. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Skalar. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a928e4e42fb07cd5327a359393bcf2530}\index{matrix@{matrix}!operator$<$@{operator$<$}}
+\index{operator$<$@{operator$<$}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator$<$()}{operator<()}}
+{\footnotesize\ttfamily \label{classmatrix_a928e4e42fb07cd5327a359393bcf2530} 
+bool matrix::\+operator$<$ (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{m}{}\end{DoxyParamCaption})}
+
+
+
+Porównuje macierze na podstawie rozmiaru lub sumy elementów. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Macierz porównywana z bieżącą macierzą. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true, jeśli bieżąca macierz jest mniejsza. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a205404680c7bfb0cca3c2d20a229e853}\index{matrix@{matrix}!operator$>$@{operator$>$}}
+\index{operator$>$@{operator$>$}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator$>$()}{operator>()}}
+{\footnotesize\ttfamily \label{classmatrix_a205404680c7bfb0cca3c2d20a229e853} 
+bool matrix::\+operator$>$ (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{m}{}\end{DoxyParamCaption})}
+
+
+
+Porównuje macierze na podstawie rozmiaru lub sumy elementów. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em m} & Macierz porównywana z bieżącą macierzą. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true, jeśli bieżąca macierz jest większa. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_afc036f6e1c9a6872814924c2f1d505a0}\index{matrix@{matrix}!pod\_przekatna@{pod\_przekatna}}
+\index{pod\_przekatna@{pod\_przekatna}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{pod\_przekatna()}{pod\_przekatna()}}
+{\footnotesize\ttfamily \label{classmatrix_afc036f6e1c9a6872814924c2f1d505a0} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+pod\+\_\+przekatna (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Wypełnia jedynkami elementy pod główną przekątną. 
+
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a94ef42c920c59a1646ba53ed99335c3f}\index{matrix@{matrix}!pokaz@{pokaz}}
+\index{pokaz@{pokaz}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{pokaz()}{pokaz()}}
+{\footnotesize\ttfamily \label{classmatrix_a94ef42c920c59a1646ba53ed99335c3f} 
+int matrix::\+pokaz (\begin{DoxyParamCaption}\item[{int}]{x}{, }\item[{int}]{y}{}\end{DoxyParamCaption})}
+
+
+
+Odczytuje wartość elementu macierzy. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Indeks kolumny. \\
+\hline
+{\em y} & Indeks wiersza. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Wartość elementu albo 0 dla nieprawidłowych współrzędnych. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a262c9c863adc27b315b7e70f807c3253}\index{matrix@{matrix}!przekatna@{przekatna}}
+\index{przekatna@{przekatna}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{przekatna()}{przekatna()}}
+{\footnotesize\ttfamily \label{classmatrix_a262c9c863adc27b315b7e70f807c3253} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+przekatna (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Tworzy macierz jednostkową. 
+
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a77692f56383d165debe1f9f1d1dff433}\index{matrix@{matrix}!szachownica@{szachownica}}
+\index{szachownica@{szachownica}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{szachownica()}{szachownica()}}
+{\footnotesize\ttfamily \label{classmatrix_a77692f56383d165debe1f9f1d1dff433} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+szachownica (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Tworzy wzór szachownicy z wartości 0 i 1. 
+
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a768ffade13a139c0e0fb522c2c7ba4b2}\index{matrix@{matrix}!wiersz@{wiersz}}
+\index{wiersz@{wiersz}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{wiersz()}{wiersz()}}
+{\footnotesize\ttfamily \label{classmatrix_a768ffade13a139c0e0fb522c2c7ba4b2} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+wiersz (\begin{DoxyParamCaption}\item[{int}]{y}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{t}{}\end{DoxyParamCaption})}
+
+
+
+Wypełnia wskazany wiersz wartościami. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em y} & Indeks wiersza. \\
+\hline
+{\em t} & Tablica wartości. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a31963b63c69325251b6c13f8255d9f41}\index{matrix@{matrix}!wstaw@{wstaw}}
+\index{wstaw@{wstaw}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{wstaw()}{wstaw()}}
+{\footnotesize\ttfamily \label{classmatrix_a31963b63c69325251b6c13f8255d9f41} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} \& matrix::\+wstaw (\begin{DoxyParamCaption}\item[{int}]{x}{, }\item[{int}]{y}{, }\item[{int}]{wartosc}{}\end{DoxyParamCaption})}
+
+
+
+Wstawia wartość pod wskazane współrzędne. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & Indeks kolumny. \\
+\hline
+{\em y} & Indeks wiersza. \\
+\hline
+{\em wartosc} & Wartość elementu. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do bieżącej macierzy. 
+\end{DoxyReturn}
+
+
+\label{classmatrix_doc-related-members}
+\Hypertarget{classmatrix_doc-related-members}
+\doxysubsection{Friends And Related Symbol Documentation}
+\Hypertarget{classmatrix_a4cdb71e0bc2dd8f4f07302f5bb1056a6}\index{matrix@{matrix}!operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}}
+\index{operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}}{operator*}}
+{\footnotesize\ttfamily \label{classmatrix_a4cdb71e0bc2dd8f4f07302f5bb1056a6} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} operator\texorpdfstring{$\ast$}{*} (\begin{DoxyParamCaption}\item[{int}]{a}{, }\item[{\doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+Mnoży macierz przez skalar. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Skalar. \\
+\hline
+{\em m} & Macierz źródłowa. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Nowa macierz wynikowa. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a711f1d52f70d592dcf2670c3fc7598a9}\index{matrix@{matrix}!operator+@{operator+}}
+\index{operator+@{operator+}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator+}{operator+}}
+{\footnotesize\ttfamily \label{classmatrix_a711f1d52f70d592dcf2670c3fc7598a9} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} operator+ (\begin{DoxyParamCaption}\item[{int}]{a}{, }\item[{\doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+Dodaje skalar do macierzy. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Skalar. \\
+\hline
+{\em m} & Macierz źródłowa. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Nowa macierz wynikowa. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_ac7bc63f68e73ed544fc255561975cfac}\index{matrix@{matrix}!operator-\/@{operator-\/}}
+\index{operator-\/@{operator-\/}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator-\/}{operator-}}
+{\footnotesize\ttfamily \label{classmatrix_ac7bc63f68e73ed544fc255561975cfac} 
+\doxymbox{\hyperlink{classmatrix}{matrix}} operator-\/ (\begin{DoxyParamCaption}\item[{int}]{a}{, }\item[{\doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+Odejmuje elementy macierzy od skalara. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Skalar. \\
+\hline
+{\em m} & Macierz źródłowa. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Nowa macierz wynikowa. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a625fd7d8de973b022b66a66b403c636d}\index{matrix@{matrix}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$}{operator<<}}
+{\footnotesize\ttfamily \label{classmatrix_a625fd7d8de973b022b66a66b403c636d} 
+std::\+ostream \& operator$<$$<$ (\begin{DoxyParamCaption}\item[{std::\+ostream \&}]{o}{, }\item[{\doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+Zapisuje macierz do strumienia wyjściowego. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em o} & Strumień wyjściowy. \\
+\hline
+{\em m} & Macierz do wyświetlenia. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Referencja do strumienia. 
+\end{DoxyReturn}
+\Hypertarget{classmatrix_a4c4c6764186a52e8313cdccd04a18f79}\index{matrix@{matrix}!operator==@{operator==}}
+\index{operator==@{operator==}!matrix@{matrix}}
+\doxysubsubsection{\texorpdfstring{operator==}{operator==}}
+{\footnotesize\ttfamily \label{classmatrix_a4c4c6764186a52e8313cdccd04a18f79} 
+bool operator== (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{lewa}{, }\item[{const \doxymbox{\hyperlink{classmatrix}{matrix}} \&}]{prawa}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+Sprawdza równość dwóch macierzy. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em lewa} & Pierwsza macierz. \\
+\hline
+{\em prawa} & Druga macierz. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true, jeśli macierze mają taki sam rozmiar i elementy. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files:\begin{DoxyCompactItemize}
+\item 
+matrix.\+h\item 
+matrix.\+cpp\end{DoxyCompactItemize}
