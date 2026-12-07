@@ -27,15 +27,15 @@ int main()
     matrix a(3);
     pokaz_test("Pusta macierz 3x3", a);
 
-    a.wstaw(0, 0, 1)
-        .wstaw(1, 0, 2)
-        .wstaw(2, 0, 3)
-        .wstaw(0, 1, 4)
-        .wstaw(1, 1, 5)
-        .wstaw(2, 1, 6)
-        .wstaw(0, 2, 7)
-        .wstaw(1, 2, 8)
-        .wstaw(2, 2, 9);
+    a.wstaw(0, 0, 9)
+        .wstaw(1, 0, 4)
+        .wstaw(2, 0, 7)
+        .wstaw(0, 1, 2)
+        .wstaw(1, 1, 8)
+        .wstaw(2, 1, 5)
+        .wstaw(0, 2, 6)
+        .wstaw(1, 2, 1)
+        .wstaw(2, 2, 3);
 
     pokaz_test("Macierz po wstawieniu elementow", a);
 
@@ -50,34 +50,34 @@ int main()
 
     int tablica[9] =
     {
-        1, 2, 3,
-        4, 5, 6,
-        7, 8, 9
+        9, 4, 7,
+        2, 8, 5,
+        6, 1, 3
     };
 
     matrix z_tablicy(3, tablica);
     pokaz_test("Macierz utworzona z tablicy", z_tablicy);
 
-    int przekatna[3] = { 10, 20, 30 };
+    int przekatna[3] = { 12, 24, 36 };
 
     matrix m1(3);
     m1.diagonalna(przekatna);
     pokaz_test("Diagonalna", m1);
 
     matrix m2(3);
-    m2.diagonalna_k(1, przekatna);
+    m2.diagonalna_k(2, przekatna);
     pokaz_test("Diagonalna nad glowna", m2);
 
     matrix m3(3);
-    m3.diagonalna_k(-1, przekatna);
+    m3.diagonalna_k(-2, przekatna);
     pokaz_test("Diagonalna pod glowna", m3);
 
     matrix m4(3);
-    m4.kolumna(1, przekatna);
+    m4.kolumna(2, przekatna);
     pokaz_test("Kolumna nr 1", m4);
 
     matrix m5(3);
-    m5.wiersz(2, przekatna);
+    m5.wiersz(1, przekatna);
     pokaz_test("Wiersz nr 2", m5);
 
     matrix m6(3);
@@ -100,30 +100,30 @@ int main()
     losowa.losuj();
     pokaz_test("Losowa macierz od 0 do 9", losowa);
 
-    losowa.losuj(100);
-    pokaz_test("Losowa macierz od 0 do 100", losowa);
+    losowa.losuj(50);
+    pokaz_test("Losowa macierz od 0 do 50", losowa);
 
     matrix arytmetyka(2);
 
-    arytmetyka.wstaw(0, 0, 1)
-        .wstaw(1, 0, 2)
-        .wstaw(0, 1, 3)
-        .wstaw(1, 1, 4);
+    arytmetyka.wstaw(0, 0, 6)
+        .wstaw(1, 0, 1)
+        .wstaw(0, 1, 8)
+        .wstaw(1, 1, 3);
 
     pokaz_test("Macierz arytmetyczna", arytmetyka);
 
-    arytmetyka + 2;
-    pokaz_test("Macierz + 2", arytmetyka);
+    arytmetyka + 4;
+    pokaz_test("Macierz + 4", arytmetyka);
 
-    arytmetyka - 1;
-    pokaz_test("Macierz - 1", arytmetyka);
+    arytmetyka - 3;
+    pokaz_test("Macierz - 3", arytmetyka);
 
-    arytmetyka * 3;
-    pokaz_test("Macierz * 3", arytmetyka);
+    arytmetyka * 2;
+    pokaz_test("Macierz * 2", arytmetyka);
 
-    arytmetyka += 1;
-    arytmetyka -= 1;
-    arytmetyka *= 2;
+    arytmetyka += 3;
+    arytmetyka -= 2;
+    arytmetyka *= 4;
     pokaz_test("Operatory +=, -=, *=", arytmetyka);
 
     arytmetyka++;
@@ -132,35 +132,35 @@ int main()
     arytmetyka--;
     pokaz_test("Operator postdekrementacji", arytmetyka);
 
-    arytmetyka(0.5);
-    pokaz_test("Operator funkcyjny (mnozenie przez 0.5)", arytmetyka);
+    arytmetyka(0.25);
+    pokaz_test("Operator funkcyjny (mnozenie przez 0.25)", arytmetyka);
 
     matrix lewa(2);
-    lewa.wstaw(0, 0, 1)
-        .wstaw(1, 0, 2)
-        .wstaw(0, 1, 3)
-        .wstaw(1, 1, 4);
+    lewa.wstaw(0, 0, 2)
+        .wstaw(1, 0, 4)
+        .wstaw(0, 1, 6)
+        .wstaw(1, 1, 8);
 
     matrix prawa(2);
-    prawa.wstaw(0, 0, 5)
-        .wstaw(1, 0, 6)
-        .wstaw(0, 1, 7)
-        .wstaw(1, 1, 8);
+    prawa.wstaw(0, 0, 1)
+        .wstaw(1, 0, 3)
+        .wstaw(0, 1, 5)
+        .wstaw(1, 1, 7);
 
     lewa + prawa;
     pokaz_test("Dodawanie macierzy", lewa);
 
     matrix mnozenie(2);
-    mnozenie.wstaw(0, 0, 1)
-        .wstaw(1, 0, 2)
-        .wstaw(0, 1, 3)
-        .wstaw(1, 1, 4);
+    mnozenie.wstaw(0, 0, 2)
+        .wstaw(1, 0, 0)
+        .wstaw(0, 1, 1)
+        .wstaw(1, 1, 3);
 
     matrix druga(2);
-    druga.wstaw(0, 0, 5)
-        .wstaw(1, 0, 6)
-        .wstaw(0, 1, 7)
-        .wstaw(1, 1, 8);
+    druga.wstaw(0, 0, 4)
+        .wstaw(1, 0, 2)
+        .wstaw(0, 1, 6)
+        .wstaw(1, 1, 5);
 
     mnozenie* druga;
     pokaz_test("Mnozenie macierzy", mnozenie);
@@ -171,14 +171,14 @@ int main()
         .wstaw(0, 1, 3)
         .wstaw(1, 1, 4);
 
-    matrix wynik_plus = 10 + skalar;
-    pokaz_test("10 + macierz", wynik_plus);
+    matrix wynik_plus = 7 + skalar;
+    pokaz_test("7 + macierz", wynik_plus);
 
-    matrix wynik_razy = 2 * skalar;
-    pokaz_test("2 * macierz", wynik_razy);
+    matrix wynik_razy = 3 * skalar;
+    pokaz_test("3 * macierz", wynik_razy);
 
-    matrix wynik_minus = 10 - skalar;
-    pokaz_test("10 - macierz", wynik_minus);
+    matrix wynik_minus = 7 - skalar;
+    pokaz_test("7 - macierz", wynik_minus);
 
     matrix porownywana_1(2);
     porownywana_1.wstaw(0, 0, 1)
