@@ -7,6 +7,7 @@
 
 namespace
 {
+    /** @brief Zwraca generator liczb pseudolosowych używany przez klasę matrix. */
     std::mt19937& generator()
     {
         static std::mt19937 gen(std::random_device{}());
@@ -14,9 +15,7 @@ namespace
     }
 }
 
-/**
- * @brief Tworzy pustą macierz o rozmiarze 0 x 0.
- */
+/** @brief Tworzy pustą macierz o rozmiarze 0 x 0. */
 matrix::matrix(void)
     : n(0), zaalokowany_rozmiar(0), dane(nullptr)
 {
@@ -24,9 +23,6 @@ matrix::matrix(void)
 
 /**
  * @brief Tworzy macierz kwadratową o podanym rozmiarze.
- *
- * Wszystkie elementy nowej macierzy są inicjalizowane wartością 0.
- *
  * @param rozmiar Liczba wierszy i kolumn macierzy.
  */
 matrix::matrix(int rozmiar)
@@ -36,12 +32,9 @@ matrix::matrix(int rozmiar)
 }
 
 /**
- * @brief Tworzy macierz na podstawie tablicy jednowymiarowej.
- *
- * Elementy są kopiowane z tablicy w kolejności wierszowej.
- *
+ * @brief Tworzy macierz i kopiuje do niej dane z tablicy.
  * @param rozmiar Liczba wierszy i kolumn macierzy.
- * @param t Tablica zawierająca wartości elementów macierzy.
+ * @param t Tablica wartości początkowych.
  */
 matrix::matrix(int rozmiar, int* t)
     : n(0), zaalokowany_rozmiar(0), dane(nullptr)
@@ -63,7 +56,6 @@ matrix::matrix(int rozmiar, int* t)
 
 /**
  * @brief Tworzy kopię istniejącej macierzy.
- *
  * @param m Macierz źródłowa.
  */
 matrix::matrix(matrix& m)
@@ -81,22 +73,16 @@ matrix::matrix(matrix& m)
     }
 }
 
-/**
- * @brief Niszczy macierz i zwalnia zajmowaną pamięć.
- */
+/** @brief Zwalnia pamięć zajmowaną przez macierz. */
 matrix::~matrix(void)
 {
     // unique_ptr automatycznie zwalnia pamięć.
 }
 
 /**
- * @brief Przydziela pamięć dla macierzy o podanym rozmiarze.
- *
- * Istniejące dane zostają usunięte, a wszystkie elementy nowej macierzy
- * są ustawiane na 0. Ujemny rozmiar jest traktowany jako 0.
- *
- * @param rozmiar Liczba wierszy i kolumn macierzy.
- * @return Referencja do bieżącego obiektu.
+ * @brief Przydziela pamięć dla macierzy i zeruje jej elementy.
+ * @param rozmiar Nowy rozmiar macierzy.
+ * @return Referencja do bieżącej macierzy.
  */
 matrix& matrix::alokuj(int rozmiar)
 {
@@ -129,14 +115,11 @@ matrix& matrix::alokuj(int rozmiar)
 }
 
 /**
- * @brief Ustawia wartość elementu macierzy.
- *
- * Współrzędne spoza zakresu macierzy są ignorowane.
- *
+ * @brief Wstawia wartość pod wskazane współrzędne.
  * @param x Indeks kolumny.
  * @param y Indeks wiersza.
- * @param wartosc Nowa wartość elementu.
- * @return Referencja do bieżącego obiektu.
+ * @param wartosc Wartość elementu.
+ * @return Referencja do bieżącej macierzy.
  */
 matrix& matrix::wstaw(int x, int y, int wartosc)
 {
@@ -149,13 +132,10 @@ matrix& matrix::wstaw(int x, int y, int wartosc)
 }
 
 /**
- * @brief Zwraca wartość elementu macierzy.
- *
- * Dla współrzędnych spoza zakresu macierzy zwracana jest wartość 0.
- *
+ * @brief Odczytuje wartość elementu macierzy.
  * @param x Indeks kolumny.
  * @param y Indeks wiersza.
- * @return Wartość elementu macierzy lub 0, gdy indeksy są niepoprawne.
+ * @return Wartość elementu albo 0 dla nieprawidłowych współrzędnych.
  */
 int matrix::pokaz(int x, int y)
 {
@@ -168,11 +148,8 @@ int matrix::pokaz(int x, int y)
 }
 
 /**
- * @brief Transponuje macierz.
- *
- * Wiersze macierzy zostają zamienione z jej kolumnami.
- *
- * @return Referencja do zmodyfikowanego obiektu.
+ * @brief Wykonuje transpozycję macierzy.
+ * @return Referencja do bieżącej macierzy.
  */
 matrix& matrix::dowroc(void)
 {
@@ -191,9 +168,8 @@ matrix& matrix::dowroc(void)
 }
 
 /**
- * @brief Wypełnia macierz losowymi wartościami z zakresu 0–9.
- *
- * @return Referencja do zmodyfikowanego obiektu.
+ * @brief Wypełnia macierz losowymi wartościami z zakresu od 0 do 9.
+ * @return Referencja do bieżącej macierzy.
  */
 matrix& matrix::losuj(void)
 {
@@ -202,12 +178,8 @@ matrix& matrix::losuj(void)
 
 /**
  * @brief Wypełnia macierz losowymi wartościami.
- *
- * Losowane wartości należą do przedziału domkniętego
- * od 0 do `maksymalna_wartosc`.
- *
- * @param maksymalna_wartosc Maksymalna możliwa wartość elementu.
- * @return Referencja do zmodyfikowanego obiektu.
+ * @param maksymalna_wartosc Maksymalna losowana wartość.
+ * @return Referencja do bieżącej macierzy.
  */
 matrix& matrix::losuj(int maksymalna_wartosc)
 {
@@ -233,6 +205,11 @@ matrix& matrix::losuj(int maksymalna_wartosc)
     return *this;
 }
 
+/**
+ * @brief Tworzy macierz diagonalną.
+ * @param t Tablica wartości głównej przekątnej.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::diagonalna(int* t)
 {
     std::fill(
@@ -252,6 +229,12 @@ matrix& matrix::diagonalna(int* t)
     return *this;
 }
 
+/**
+ * @brief Wypełnia wskazaną diagonalę wartościami.
+ * @param k Numer diagonali względem głównej przekątnej.
+ * @param t Tablica wartości diagonali.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::diagonalna_k(int k, int* t)
 {
     std::fill(
@@ -275,6 +258,12 @@ matrix& matrix::diagonalna_k(int k, int* t)
     return *this;
 }
 
+/**
+ * @brief Wypełnia wskazaną kolumnę wartościami.
+ * @param x Indeks kolumny.
+ * @param t Tablica wartości.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::kolumna(int x, int* t)
 {
     std::fill(
@@ -294,6 +283,12 @@ matrix& matrix::kolumna(int x, int* t)
     return *this;
 }
 
+/**
+ * @brief Wypełnia wskazany wiersz wartościami.
+ * @param y Indeks wiersza.
+ * @param t Tablica wartości.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::wiersz(int y, int* t)
 {
     std::fill(
@@ -313,6 +308,10 @@ matrix& matrix::wiersz(int y, int* t)
     return *this;
 }
 
+/**
+ * @brief Tworzy macierz jednostkową.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::przekatna(void)
 {
     std::fill(
@@ -329,6 +328,10 @@ matrix& matrix::przekatna(void)
     return *this;
 }
 
+/**
+ * @brief Wypełnia jedynkami elementy pod główną przekątną.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::pod_przekatna(void)
 {
     std::fill(
@@ -348,6 +351,10 @@ matrix& matrix::pod_przekatna(void)
     return *this;
 }
 
+/**
+ * @brief Wypełnia jedynkami elementy nad główną przekątną.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::nad_przekatna(void)
 {
     std::fill(
@@ -367,6 +374,10 @@ matrix& matrix::nad_przekatna(void)
     return *this;
 }
 
+/**
+ * @brief Tworzy wzór szachownicy z wartości 0 i 1.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::szachownica(void)
 {
     for (int y = 0; y < n; ++y)
@@ -381,6 +392,11 @@ matrix& matrix::szachownica(void)
     return *this;
 }
 
+/**
+ * @brief Dodaje elementy dwóch macierzy.
+ * @param m Macierz dodawana do bieżącej macierzy.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::operator+(matrix& m)
 {
     if (n != m.n)
@@ -400,6 +416,11 @@ matrix& matrix::operator+(matrix& m)
     return *this;
 }
 
+/**
+ * @brief Mnoży bieżącą macierz przez inną macierz.
+ * @param m Macierz używana w mnożeniu.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::operator*(matrix& m)
 {
     if (n != m.n)
@@ -434,6 +455,11 @@ matrix& matrix::operator*(matrix& m)
     return *this;
 }
 
+/**
+ * @brief Dodaje skalar do każdego elementu macierzy.
+ * @param a Skalar.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::operator+(int a)
 {
     for (int y = 0; y < n; ++y)
@@ -447,6 +473,11 @@ matrix& matrix::operator+(int a)
     return *this;
 }
 
+/**
+ * @brief Mnoży każdy element macierzy przez skalar.
+ * @param a Skalar.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::operator*(int a)
 {
     for (int y = 0; y < n; ++y)
@@ -460,6 +491,11 @@ matrix& matrix::operator*(int a)
     return *this;
 }
 
+/**
+ * @brief Odejmuje skalar od każdego elementu macierzy.
+ * @param a Skalar.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::operator-(int a)
 {
     for (int y = 0; y < n; ++y)
@@ -473,6 +509,12 @@ matrix& matrix::operator-(int a)
     return *this;
 }
 
+/**
+ * @brief Dodaje skalar do macierzy.
+ * @param a Skalar.
+ * @param m Macierz źródłowa.
+ * @return Nowa macierz wynikowa.
+ */
 matrix operator+(int a, matrix& m)
 {
     matrix wynik(m);
@@ -488,6 +530,12 @@ matrix operator+(int a, matrix& m)
     return matrix(wynik);
 }
 
+/**
+ * @brief Mnoży macierz przez skalar.
+ * @param a Skalar.
+ * @param m Macierz źródłowa.
+ * @return Nowa macierz wynikowa.
+ */
 matrix operator*(int a, matrix& m)
 {
     matrix wynik(m);
@@ -503,6 +551,12 @@ matrix operator*(int a, matrix& m)
     return matrix(wynik);
 }
 
+/**
+ * @brief Odejmuje elementy macierzy od skalara.
+ * @param a Skalar.
+ * @param m Macierz źródłowa.
+ * @return Nowa macierz wynikowa.
+ */
 matrix operator-(int a, matrix& m)
 {
     matrix wynik(m);
@@ -519,31 +573,53 @@ matrix operator-(int a, matrix& m)
     return matrix(wynik);
 }
 
+/** @brief Zwiększa każdy element macierzy o 1. */
 matrix& matrix::operator++(int)
 {
     return operator+=(1);
 }
 
+/** @brief Zmniejsza każdy element macierzy o 1. */
 matrix& matrix::operator--(int)
 {
     return operator-=(1);
 }
 
+/**
+ * @brief Dodaje skalar do macierzy i zapisuje wynik.
+ * @param a Skalar.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::operator+=(int a)
 {
     return operator+(a);
 }
 
+/**
+ * @brief Odejmuje skalar od macierzy i zapisuje wynik.
+ * @param a Skalar.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::operator-=(int a)
 {
     return operator-(a);
 }
 
+/**
+ * @brief Mnoży macierz przez skalar i zapisuje wynik.
+ * @param a Skalar.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::operator*=(int a)
 {
     return operator*(a);
 }
 
+/**
+ * @brief Mnoży każdy element macierzy przez podaną wartość.
+ * @param x Współczynnik mnożenia.
+ * @return Referencja do bieżącej macierzy.
+ */
 matrix& matrix::operator()(double x)
 {
     for (int y = 0; y < n; ++y)
@@ -560,6 +636,12 @@ matrix& matrix::operator()(double x)
     return *this;
 }
 
+/**
+ * @brief Zapisuje macierz do strumienia wyjściowego.
+ * @param o Strumień wyjściowy.
+ * @param m Macierz do wyświetlenia.
+ * @return Referencja do strumienia.
+ */
 std::ostream& operator<<(std::ostream& o, matrix& m)
 {
     for (int y = 0; y < m.n; ++y)
@@ -583,6 +665,12 @@ std::ostream& operator<<(std::ostream& o, matrix& m)
     return o;
 }
 
+/**
+ * @brief Sprawdza równość dwóch macierzy.
+ * @param lewa Pierwsza macierz.
+ * @param prawa Druga macierz.
+ * @return true, jeśli macierze mają taki sam rozmiar i elementy.
+ */
 bool operator==(const matrix& lewa, const matrix& prawa)
 {
     if (lewa.n != prawa.n)
@@ -604,6 +692,12 @@ bool operator==(const matrix& lewa, const matrix& prawa)
 
     return true;
 }
+
+/**
+ * @brief Porównuje macierze na podstawie rozmiaru lub sumy elementów.
+ * @param m Macierz porównywana z bieżącą macierzą.
+ * @return true, jeśli bieżąca macierz jest większa.
+ */
 bool matrix::operator>(const matrix& m)
 {
     if (n != m.n)
@@ -619,4 +713,36 @@ bool matrix::operator>(const matrix& m)
         for (int x = 0; x < n; ++x)
         {
             suma_this += dane[y * zaalokowany_rozmiar + x];
-            suma_m += m.dane[y * m.zaalokowanych
+            suma_m += m.dane[y * m.zaalokowany_rozmiar + x];
+        }
+    }
+
+    return suma_this > suma_m;
+}
+
+/**
+ * @brief Porównuje macierze na podstawie rozmiaru lub sumy elementów.
+ * @param m Macierz porównywana z bieżącą macierzą.
+ * @return true, jeśli bieżąca macierz jest mniejsza.
+ */
+bool matrix::operator<(const matrix& m)
+{
+    if (n != m.n)
+    {
+        return n < m.n;
+    }
+
+    long long suma_this = 0;
+    long long suma_m = 0;
+
+    for (int y = 0; y < n; ++y)
+    {
+        for (int x = 0; x < n; ++x)
+        {
+            suma_this += dane[y * zaalokowany_rozmiar + x];
+            suma_m += m.dane[y * m.zaalokowany_rozmiar + x];
+        }
+    }
+
+    return suma_this < suma_m;
+}

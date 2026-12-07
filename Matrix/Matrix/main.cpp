@@ -1,12 +1,25 @@
 #include <iostream>
 #include "matrix.h"
 
+/**
+ * @brief Wyświetla nazwę testu oraz zawartość macierzy.
+ * @param nazwa Nazwa wykonywanego testu.
+ * @param m Macierz przeznaczona do wyświetlenia.
+ */
 void pokaz_test(const char* nazwa, matrix& m)
 {
     std::cout << "\n--- " << nazwa << " ---\n";
     std::cout << m << '\n';
 }
 
+/**
+ * @brief Uruchamia demonstrację działania klasy matrix.
+ *
+ * Program prezentuje tworzenie, wypełnianie i przekształcanie macierzy,
+ * operacje arytmetyczne oraz operatory porównania.
+ *
+ * @return 0 po poprawnym zakończeniu programu.
+ */
 int main()
 {
     std::cout << "Test klasy matrix\n";
