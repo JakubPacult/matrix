@@ -14,17 +14,35 @@ namespace
     }
 }
 
+/**
+ * @brief Tworzy pustą macierz o rozmiarze 0 x 0.
+ */
 matrix::matrix(void)
     : n(0), zaalokowany_rozmiar(0), dane(nullptr)
 {
 }
 
+/**
+ * @brief Tworzy macierz kwadratową o podanym rozmiarze.
+ *
+ * Wszystkie elementy nowej macierzy są inicjalizowane wartością 0.
+ *
+ * @param rozmiar Liczba wierszy i kolumn macierzy.
+ */
 matrix::matrix(int rozmiar)
     : n(0), zaalokowany_rozmiar(0), dane(nullptr)
 {
     alokuj(rozmiar);
 }
 
+/**
+ * @brief Tworzy macierz na podstawie tablicy jednowymiarowej.
+ *
+ * Elementy są kopiowane z tablicy w kolejności wierszowej.
+ *
+ * @param rozmiar Liczba wierszy i kolumn macierzy.
+ * @param t Tablica zawierająca wartości elementów macierzy.
+ */
 matrix::matrix(int rozmiar, int* t)
     : n(0), zaalokowany_rozmiar(0), dane(nullptr)
 {
@@ -43,6 +61,11 @@ matrix::matrix(int rozmiar, int* t)
     }
 }
 
+/**
+ * @brief Tworzy kopię istniejącej macierzy.
+ *
+ * @param m Macierz źródłowa.
+ */
 matrix::matrix(matrix& m)
     : n(0), zaalokowany_rozmiar(0), dane(nullptr)
 {
@@ -58,11 +81,23 @@ matrix::matrix(matrix& m)
     }
 }
 
+/**
+ * @brief Niszczy macierz i zwalnia zajmowaną pamięć.
+ */
 matrix::~matrix(void)
 {
     // unique_ptr automatycznie zwalnia pamięć.
 }
 
+/**
+ * @brief Przydziela pamięć dla macierzy o podanym rozmiarze.
+ *
+ * Istniejące dane zostają usunięte, a wszystkie elementy nowej macierzy
+ * są ustawiane na 0. Ujemny rozmiar jest traktowany jako 0.
+ *
+ * @param rozmiar Liczba wierszy i kolumn macierzy.
+ * @return Referencja do bieżącego obiektu.
+ */
 matrix& matrix::alokuj(int rozmiar)
 {
     if (rozmiar < 0)
@@ -93,6 +128,16 @@ matrix& matrix::alokuj(int rozmiar)
     return *this;
 }
 
+/**
+ * @brief Ustawia wartość elementu macierzy.
+ *
+ * Współrzędne spoza zakresu macierzy są ignorowane.
+ *
+ * @param x Indeks kolumny.
+ * @param y Indeks wiersza.
+ * @param wartosc Nowa wartość elementu.
+ * @return Referencja do bieżącego obiektu.
+ */
 matrix& matrix::wstaw(int x, int y, int wartosc)
 {
     if (x >= 0 && x < n && y >= 0 && y < n)
@@ -103,6 +148,15 @@ matrix& matrix::wstaw(int x, int y, int wartosc)
     return *this;
 }
 
+/**
+ * @brief Zwraca wartość elementu macierzy.
+ *
+ * Dla współrzędnych spoza zakresu macierzy zwracana jest wartość 0.
+ *
+ * @param x Indeks kolumny.
+ * @param y Indeks wiersza.
+ * @return Wartość elementu macierzy lub 0, gdy indeksy są niepoprawne.
+ */
 int matrix::pokaz(int x, int y)
 {
     if (x >= 0 && x < n && y >= 0 && y < n)
@@ -113,6 +167,13 @@ int matrix::pokaz(int x, int y)
     return 0;
 }
 
+/**
+ * @brief Transponuje macierz.
+ *
+ * Wiersze macierzy zostają zamienione z jej kolumnami.
+ *
+ * @return Referencja do zmodyfikowanego obiektu.
+ */
 matrix& matrix::dowroc(void)
 {
     for (int y = 0; y < n; ++y)
@@ -129,11 +190,25 @@ matrix& matrix::dowroc(void)
     return *this;
 }
 
+/**
+ * @brief Wypełnia macierz losowymi wartościami z zakresu 0–9.
+ *
+ * @return Referencja do zmodyfikowanego obiektu.
+ */
 matrix& matrix::losuj(void)
 {
     return losuj(9);
 }
 
+/**
+ * @brief Wypełnia macierz losowymi wartościami.
+ *
+ * Losowane wartości należą do przedziału domkniętego
+ * od 0 do `maksymalna_wartosc`.
+ *
+ * @param maksymalna_wartosc Maksymalna możliwa wartość elementu.
+ * @return Referencja do zmodyfikowanego obiektu.
+ */
 matrix& matrix::losuj(int maksymalna_wartosc)
 {
     if (maksymalna_wartosc < 0)
@@ -544,31 +619,4 @@ bool matrix::operator>(const matrix& m)
         for (int x = 0; x < n; ++x)
         {
             suma_this += dane[y * zaalokowany_rozmiar + x];
-            suma_m += m.dane[y * m.zaalokowany_rozmiar + x];
-        }
-    }
-
-    return suma_this > suma_m;
-}
-
-bool matrix::operator<(const matrix& m)
-{
-    if (n != m.n)
-    {
-        return n < m.n;
-    }
-
-    long long suma_this = 0;
-    long long suma_m = 0;
-
-    for (int y = 0; y < n; ++y)
-    {
-        for (int x = 0; x < n; ++x)
-        {
-            suma_this += dane[y * zaalokowany_rozmiar + x];
-            suma_m += m.dane[y * m.zaalokowany_rozmiar + x];
-        }
-    }
-
-    return suma_this < suma_m;
-}
+            suma_m += m.dane[y * m.zaalokowanych
